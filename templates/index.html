@@ -9,7 +9,13 @@
 <body>
     <div class="chat-container">
         <div class="chat-header">
-            <h1>AI Chatbot</h1>
+            <div class="chat-header-top">
+                <h1>AI Chatbot</h1>
+                <div class="active-document-pill" id="active-document-pill" hidden>
+                    <span class="active-document-name" id="active-document-name"></span>
+                    <button type="button" id="detach-doc-btn" aria-label="Detach active document" title="Detach document">×</button>
+                </div>
+            </div>
             <p>Powered by FastAPI, Gemini &amp; Document RAG</p>
         </div>
 
@@ -20,22 +26,25 @@
         </div>
 
         <div class="chat-footer">
-            <div class="document-pill" id="document-pill" hidden>
-                <span class="document-name" id="document-name"></span>
-                <button type="button" id="clear-doc-btn" aria-label="Remove document" title="Remove document">×</button>
+            <div class="chat-input-wrapper">
+                <div class="document-pill pending-document-pill" id="pending-document-pill" hidden>
+                    <span class="document-name" id="pending-document-name"></span>
+                    <button type="button" id="remove-pending-doc-btn" aria-label="Remove attachment" title="Remove attachment">×</button>
+                </div>
+                <div class="attachment-status" id="attachment-status" role="status" aria-live="polite" hidden></div>
+                <form class="chat-input-area" id="chat-form">
+                    <input type="file" id="doc-upload" accept=".pdf,.docx" hidden />
+                    <button type="button" class="upload-btn" id="upload-btn" aria-label="Attach a PDF or DOCX" title="Attach a PDF or DOCX">+</button>
+                    <input
+                        type="text"
+                        id="user-input"
+                        placeholder="Message..."
+                        autocomplete="off"
+                        required
+                    />
+                    <button type="submit" id="send-btn" aria-label="Send message">↑</button>
+                </form>
             </div>
-            <form class="chat-input-area" id="chat-form">
-                <input type="file" id="doc-upload" accept=".pdf,.docx" hidden />
-                <button type="button" class="upload-btn" id="upload-btn" aria-label="Attach a PDF or DOCX" title="Attach a PDF or DOCX">+</button>
-                <input
-                    type="text"
-                    id="user-input"
-                    placeholder="Message..."
-                    autocomplete="off"
-                    required
-                />
-                <button type="submit" id="send-btn" aria-label="Send message">↑</button>
-            </form>
         </div>
     </div>
 
