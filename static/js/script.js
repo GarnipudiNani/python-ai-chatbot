@@ -8,14 +8,13 @@ const uploadBtn = document.getElementById("upload-btn");
 const pendingDocumentPill = document.getElementById("pending-document-pill");
 const pendingDocumentName = document.getElementById("pending-document-name");
 const removePendingDocBtn = document.getElementById("remove-pending-doc-btn");
-const activeDocumentPill = document.getElementById("active-document-pill");
-const activeDocumentName = document.getElementById("active-document-name");
-const detachDocBtn = document.getElementById("detach-doc-btn");
+const activeDocBar = document.getElementById("active-doc-bar");
+const activeDocumentBadge = document.getElementById("active-document-badge");
+const backToChatBtn = document.getElementById("back-to-chat-btn");
 const attachmentStatus = document.getElementById("attachment-status");
 
 let activeFilename = null;
 let pendingFilename = null;
-let headerFilename = null;
 let isUploading = false;
 let isClearing = false;
 let isChatting = false;
@@ -58,57 +57,52 @@ function escapeHtml(text) {
     })[character]);
 }
 
-function renderInlineFallback(text) {
-    const codeSegments = [];
-    let html = escapeHtml(text).replace(/`([^`]+)`/g, (_, code) => {
-        codeSegments.push(`<code>${code}</code>`);
-        return `\u0000${codeSegments.length - 1}\u0000`;
-    });
-
-    html = html
-        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
-        .replace(/\*\*/g, "")
-        .replace(/`/g, "");
-
-    return html.replace(/\u0000(\d+)\u0000/g, (_, index) => codeSegments[Number(index)]);
-}
-
-function renderMarkdownFallback(markdown) {
+function renderFormattedReply(rawText) {
+    const escapedLines = escapeHtml(String(rawText || "").replace(/"""/g, "")).split(/\r?\n/);
     const output = [];
-    const paragraph = [];
+    const paragraphLines = [];
     let listItems = [];
 
+    function formatInline(text) {
+        return text
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*\*/g, "");
+    }
+
     function closeParagraph() {
-        if (paragraph.length) {
-            output.push(`<p>${renderInlineFallback(paragraph.join(" "))}</p>`);
-            paragraph.length = 0;
+        if (paragraphLines.length) {
+            output.push(`<p>${formatInline(paragraphLines.join(" "))}</p>`);
+            paragraphLines.length = 0;
         }
     }
 
     function closeList() {
         if (listItems.length) {
-            output.push(`<ul>${listItems.map((item) => `<li>${renderInlineFallback(item)}</li>`).join("")}</ul>`);
+            output.push(`<ul>${listItems.map((item) => `<li>${formatInline(item)}</li>`).join("")}</ul>`);
             listItems = [];
         }
     }
 
-    for (const line of markdown.split(/\r?\n/)) {
-        const heading = line.match(/^\s*#{1,6}\s+(.+)$/);
-        const bullet = line.match(/^\s*[-*]\s+(.+)$/);
+    for (const line of escapedLines) {
+        const trimmedLine = line.trim();
+        const heading = trimmedLine.match(/^#{1,6}\s*(.*)$/);
+        const bullet = trimmedLine.match(/^[-*]\s+(.+)$/);
 
         if (heading) {
             closeParagraph();
             closeList();
-            output.push(`<h3>${renderInlineFallback(heading[1])}</h3>`);
+            if (heading[1]) {
+                output.push(`<h3>${formatInline(heading[1])}</h3>`);
+            }
         } else if (bullet) {
             closeParagraph();
             listItems.push(bullet[1]);
-        } else if (!line.trim()) {
+        } else if (!trimmedLine) {
             closeParagraph();
             closeList();
         } else {
             closeList();
-            paragraph.push(line.replace(/^\s*#{1,6}\s*/, ""));
+            paragraphLines.push(trimmedLine);
         }
     }
 
@@ -117,25 +111,13 @@ function renderMarkdownFallback(markdown) {
     return output.join("");
 }
 
-function renderBotReply(element, text) {
-    const markdown = String(text || "")
-        .replace(/"""/g, "")
-        .replace(/^[ \t]*```[^\r\n]*\r?\n?/gm, "")
-        .trim();
-    if (typeof marked !== "undefined" && typeof DOMPurify !== "undefined") {
-        element.innerHTML = DOMPurify.sanitize(marked.parse(markdown));
-    } else {
-        element.innerHTML = renderMarkdownFallback(markdown);
-    }
-}
-
 function updateControls() {
     const busy = isUploading || isClearing || isChatting;
     userInput.disabled = busy;
     sendBtn.disabled = busy;
     uploadBtn.disabled = isUploading || isClearing || isChatting;
     removePendingDocBtn.disabled = isUploading || isClearing || isChatting;
-    detachDocBtn.disabled = isUploading || isClearing || isChatting;
+    backToChatBtn.disabled = isUploading || isClearing || isChatting;
 }
 
 function showPendingDocument(filename, status = "") {
@@ -148,10 +130,10 @@ function hidePendingDocument() {
     pendingDocumentName.textContent = "";
 }
 
-function showHeaderDocument(filename) {
-    headerFilename = filename;
-    activeDocumentName.textContent = filename ? `📄 ${filename}` : "";
-    activeDocumentPill.hidden = !filename;
+function showActiveDocument(filename) {
+    activeDocumentBadge.textContent = filename ? `📄 ${filename}` : "";
+    activeDocBar.hidden = !filename;
+    userInput.placeholder = filename ? "Ask about this document..." : "Message...";
 }
 
 function setAttachmentStatus(message = "") {
@@ -172,13 +154,11 @@ docUpload.addEventListener("change", async () => {
 
     const previousFilename = activeFilename;
     const previousPendingFilename = pendingFilename;
-    const previousHeaderFilename = headerFilename;
     isUploading = true;
     updateControls();
     pendingFilename = file.name;
     setAttachmentStatus();
     showPendingDocument(file.name, " · Indexing…");
-    showHeaderDocument(null);
 
     try {
         const response = await fetch("/upload", {
@@ -194,6 +174,7 @@ docUpload.addEventListener("change", async () => {
         activeFilename = data.filename;
         pendingFilename = data.filename;
         showPendingDocument(pendingFilename);
+        showActiveDocument(activeFilename);
     } catch (error) {
         activeFilename = previousFilename;
         pendingFilename = previousPendingFilename;
@@ -202,7 +183,7 @@ docUpload.addEventListener("change", async () => {
         } else {
             hidePendingDocument();
         }
-        showHeaderDocument(previousHeaderFilename);
+        showActiveDocument(previousFilename);
         setAttachmentStatus(`Upload failed: ${error.message || "Could not reach the server."}`);
     } finally {
         isUploading = false;
@@ -226,8 +207,9 @@ async function clearDocument() {
 
         activeFilename = null;
         pendingFilename = null;
+        docUpload.value = "";
         hidePendingDocument();
-        showHeaderDocument(null);
+        showActiveDocument(null);
     } catch (error) {
         setAttachmentStatus(`Could not remove document: ${error.message || "Could not reach the server."}`);
     } finally {
@@ -237,7 +219,7 @@ async function clearDocument() {
 }
 
 removePendingDocBtn.addEventListener("click", clearDocument);
-detachDocBtn.addEventListener("click", clearDocument);
+backToChatBtn.addEventListener("click", clearDocument);
 
 chatForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -250,7 +232,7 @@ chatForm.addEventListener("submit", async (e) => {
     if (attachedFilename) {
         pendingFilename = null;
         hidePendingDocument();
-        showHeaderDocument(activeFilename);
+        showActiveDocument(activeFilename);
     }
     setAttachmentStatus();
     userInput.value = "";
@@ -273,7 +255,7 @@ chatForm.addEventListener("submit", async (e) => {
         if (!response.ok) {
             throw new Error(data.detail || "Something went wrong.");
         }
-        renderBotReply(loadingMsg, data.reply);
+        loadingMsg.innerHTML = renderFormattedReply(data.reply);
     } catch (error) {
         loadingMsg.textContent = `Error: ${error.message || "Could not reach the server."}`;
     } finally {

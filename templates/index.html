@@ -4,19 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Python AI Chatbot</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
 </head>
 <body>
     <div class="chat-container">
         <div class="chat-header">
             <div class="chat-header-top">
                 <h1>AI Chatbot</h1>
-                <div class="active-document-pill" id="active-document-pill" hidden>
-                    <span class="active-document-name" id="active-document-name"></span>
-                    <button type="button" id="detach-doc-btn" aria-label="Detach active document" title="Detach document">×</button>
-                </div>
             </div>
             <p>Powered by FastAPI, Gemini &amp; Document RAG</p>
+        </div>
+
+        <div class="active-doc-bar" id="active-doc-bar" hidden>
+            <button type="button" id="back-to-chat-btn">← Back to General Chat</button>
+            <div class="active-document-badge" id="active-document-badge"></div>
         </div>
 
         <div class="chat-box" id="chat-box">
@@ -48,8 +49,6 @@
         </div>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
-    <script src="/static/js/script.js"></script>
+    <script src="/static/js/script.js?v=3"></script>
 </body>
 </html>

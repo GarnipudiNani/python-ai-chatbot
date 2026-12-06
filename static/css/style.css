@@ -58,30 +58,59 @@ body {
     margin-bottom: 0;
 }
 
-.active-document-pill {
+.active-doc-bar {
     display: flex;
     align-items: center;
-    gap: 5px;
-    max-width: 48%;
-    padding: 3px 5px 3px 9px;
-    border: 1px solid #e5e7eb;
-    border-radius: 999px;
-    background: #f9fafb;
-    color: #6b7280;
-    font-size: 0.75rem;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 58px;
+    padding: 10px 24px;
+    border-bottom: 1px solid #1e40af;
+    background: #1e3a8a;
+    color: #ffffff;
 }
 
-.active-document-pill[hidden] {
+.active-doc-bar[hidden] {
     display: none;
 }
 
-.active-document-name {
+#back-to-chat-btn {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border: 2px solid #bfdbfe;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#back-to-chat-btn:hover:not(:disabled) {
+    background: #dbeafe;
+}
+
+#back-to-chat-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.active-document-badge {
+    min-width: 0;
+    max-width: 48%;
+    padding: 7px 12px;
+    border: 1px solid #93c5fd;
+    border-radius: 999px;
+    background: #172554;
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-#detach-doc-btn,
 #remove-pending-doc-btn {
     flex: 0 0 auto;
     width: 23px;
@@ -95,7 +124,6 @@ body {
     cursor: pointer;
 }
 
-#detach-doc-btn:hover:not(:disabled),
 #remove-pending-doc-btn:hover:not(:disabled) {
     background: #e5e7eb;
     color: #111827;
@@ -145,26 +173,40 @@ body {
     color: #111827;
     align-self: flex-start;
     border-bottom-left-radius: 5px;
+    white-space: normal;
 }
 
 .bot-message h3 {
-    margin: 12px 0 6px;
+    margin: 14px 0 6px;
     font-size: 1rem;
+    line-height: 1.3;
     color: #1e3a8a;
 }
 
+.bot-message h3:first-child {
+    margin-top: 0;
+}
+
 .bot-message p {
-    margin-bottom: 8px;
+    margin: 0 0 8px;
 }
 
 .bot-message ul {
     padding-left: 20px;
-    margin-bottom: 10px;
+    margin: 0 0 10px;
 }
 
 .bot-message li {
-    margin-bottom: 5px;
+    margin-bottom: 4px;
     line-height: 1.5;
+}
+
+.bot-message li:last-child {
+    margin-bottom: 0;
+}
+
+.bot-message > :last-child {
+    margin-bottom: 0;
 }
 
 .bot-message code {
@@ -243,7 +285,6 @@ body {
 
 .upload-btn:disabled,
 #send-btn:disabled,
-#detach-doc-btn:disabled,
 #remove-pending-doc-btn:disabled {
     cursor: not-allowed;
     opacity: 0.55;
@@ -305,8 +346,19 @@ body {
         padding: 16px 18px 12px;
     }
 
-    .active-document-pill {
-        max-width: 55%;
+    .active-doc-bar {
+        gap: 10px;
+        padding: 10px 14px;
+    }
+
+    #back-to-chat-btn {
+        padding: 8px 11px;
+        font-size: 0.82rem;
+    }
+
+    .active-document-badge {
+        max-width: 45%;
+        font-size: 0.78rem;
     }
 
     .chat-box {
