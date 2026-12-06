@@ -23,6 +23,15 @@ function addMessage(text, className) {
     return msgDiv;
 }
 
+function renderBotReply(element, text) {
+    const cleanText = String(text || "")
+        .replace(/"""/g, "")
+        .replace(/^\s*```[^\n]*\n?/gm, "")
+        .replace(/^\s*#{1,6}\s*/gm, "")
+        .trim();
+    element.innerHTML = DOMPurify.sanitize(marked.parse(cleanText));
+}
+
 function updateControls() {
     const busy = isUploading || isClearing || isChatting;
     userInput.disabled = busy;
@@ -136,7 +145,7 @@ chatForm.addEventListener("submit", async (e) => {
         if (!response.ok) {
             throw new Error(data.detail || "Something went wrong.");
         }
-        loadingMsg.textContent = data.reply;
+        renderBotReply(loadingMsg, data.reply);
     } catch (error) {
         loadingMsg.textContent = `Error: ${error.message || "Could not reach the server."}`;
     } finally {

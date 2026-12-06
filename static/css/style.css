@@ -62,7 +62,6 @@ body {
     border-radius: 16px;
     font-size: 0.95rem;
     line-height: 1.45;
-    white-space: pre-wrap;
     word-wrap: break-word;
 }
 
@@ -71,6 +70,7 @@ body {
     color: #ffffff;
     align-self: flex-end;
     border-bottom-right-radius: 5px;
+    white-space: pre-wrap;
 }
 
 .bot-message {
@@ -78,6 +78,15 @@ body {
     color: #111827;
     align-self: flex-start;
     border-bottom-left-radius: 5px;
+}
+
+.bot-message ul {
+    padding-left: 18px;
+}
+
+.bot-message li {
+    margin-bottom: 6px;
+    line-height: 1.45;
 }
 
 .chat-footer {
