@@ -10,25 +10,33 @@
     <div class="chat-container">
         <div class="chat-header">
             <h1>AI Chatbot</h1>
-            <p>Powered by FastAPI &amp; Gemini</p>
+            <p>Powered by FastAPI, Gemini &amp; Document RAG</p>
         </div>
 
         <div class="chat-box" id="chat-box">
             <div class="message bot-message">
-                Hello! Ask me anything to start chatting.
+                Hello! Ask me anything, or upload a PDF/DOCX document to chat with your file.
             </div>
         </div>
 
-        <form class="chat-input-area" id="chat-form">
-            <input
-                type="text"
-                id="user-input"
-                placeholder="Type your message here..."
-                autocomplete="off"
-                required
-            />
-            <button type="submit" id="send-btn">Send</button>
-        </form>
+        <div class="chat-footer">
+            <div class="document-pill" id="document-pill" hidden>
+                <span class="document-name" id="document-name"></span>
+                <button type="button" id="clear-doc-btn" aria-label="Remove document" title="Remove document">×</button>
+            </div>
+            <form class="chat-input-area" id="chat-form">
+                <input type="file" id="doc-upload" accept=".pdf,.docx" hidden />
+                <button type="button" class="upload-btn" id="upload-btn" aria-label="Attach a PDF or DOCX" title="Attach a PDF or DOCX">+</button>
+                <input
+                    type="text"
+                    id="user-input"
+                    placeholder="Message..."
+                    autocomplete="off"
+                    required
+                />
+                <button type="submit" id="send-btn" aria-label="Send message">↑</button>
+            </form>
+        </div>
     </div>
 
     <script src="/static/js/script.js"></script>
