@@ -4,51 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Python AI Chatbot</title>
-    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    <link rel="stylesheet" href="/static/css/style.css?v=5">
 </head>
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <div class="chat-header-top">
-                <h1>AI Chatbot</h1>
-            </div>
-            <p>Powered by FastAPI, Gemini &amp; Document RAG</p>
-        </div>
+    <div class="app-layout" id="app-layout">
+        <aside class="chat-sidebar" id="chat-sidebar" aria-label="Chat history">
+            <button type="button" class="new-chat-btn" id="new-chat-btn">+ New Chat</button>
+            <div class="history-list" id="history-list" aria-label="Previous conversations"></div>
+        </aside>
+        <button type="button" class="sidebar-overlay" id="sidebar-overlay" aria-label="Close chat history" hidden></button>
 
-        <div class="active-doc-bar" id="active-doc-bar" hidden>
-            <button type="button" id="back-to-chat-btn">← Back to General Chat</button>
-            <div class="active-document-badge" id="active-document-badge"></div>
-        </div>
-
-        <div class="chat-box" id="chat-box">
-            <div class="message bot-message">
-                Hello! Ask me anything, or upload a PDF/DOCX document to chat with your file.
-            </div>
-        </div>
-
-        <div class="chat-footer">
-            <div class="chat-input-wrapper">
-                <div class="document-pill pending-document-pill" id="pending-document-pill" hidden>
-                    <span class="document-name" id="pending-document-name"></span>
-                    <button type="button" id="remove-pending-doc-btn" aria-label="Remove attachment" title="Remove attachment">×</button>
+        <main class="chat-container">
+            <div class="chat-header">
+                <div class="chat-header-top">
+                    <button
+                        type="button"
+                        class="sidebar-toggle-btn"
+                        id="sidebar-toggle-btn"
+                        aria-label="Open chat history"
+                        aria-controls="chat-sidebar"
+                        aria-expanded="false"
+                    >☰</button>
+                    <h1>AI Chatbot</h1>
                 </div>
-                <div class="attachment-status" id="attachment-status" role="status" aria-live="polite" hidden></div>
-                <form class="chat-input-area" id="chat-form">
-                    <input type="file" id="doc-upload" accept=".pdf,.docx" hidden />
-                    <button type="button" class="upload-btn" id="upload-btn" aria-label="Attach a PDF or DOCX" title="Attach a PDF or DOCX">+</button>
-                    <input
-                        type="text"
-                        id="user-input"
-                        placeholder="Message..."
-                        autocomplete="off"
-                        required
-                    />
-                    <button type="submit" id="send-btn" aria-label="Send message">↑</button>
-                </form>
+                <p>Powered by FastAPI, Gemini &amp; Document RAG</p>
             </div>
-        </div>
+
+            <div class="active-doc-bar" id="active-doc-bar" hidden>
+                <button type="button" id="back-to-chat-btn">← Back to General Chat</button>
+                <div class="active-document-badge" id="active-document-badge"></div>
+            </div>
+
+            <div class="chat-box" id="chat-box">
+                <div class="message bot-message">
+                    Hello! Ask me anything, or upload a PDF/DOCX document to chat with your file.
+                </div>
+            </div>
+
+            <div class="chat-footer">
+                <div class="chat-input-wrapper">
+                    <div class="document-pill pending-document-pill" id="pending-document-pill" hidden>
+                        <span class="document-name" id="pending-document-name"></span>
+                        <button type="button" id="remove-pending-doc-btn" aria-label="Remove attachment" title="Remove attachment">×</button>
+                    </div>
+                    <div class="attachment-status" id="attachment-status" role="status" aria-live="polite" hidden></div>
+                    <form class="chat-input-area" id="chat-form">
+                        <input type="file" id="doc-upload" accept=".pdf,.docx" hidden />
+                        <button type="button" class="upload-btn" id="upload-btn" aria-label="Attach a PDF or DOCX" title="Attach a PDF or DOCX">+</button>
+                        <input
+                            type="text"
+                            id="user-input"
+                            placeholder="Message..."
+                            autocomplete="off"
+                            required
+                        />
+                        <button type="submit" id="send-btn" aria-label="Send message">↑</button>
+                    </form>
+                </div>
+            </div>
+        </main>
     </div>
 
-    <script src="/static/js/script.js?v=3"></script>
+    <script src="/static/js/script.js?v=5"></script>
 </body>
 </html>
