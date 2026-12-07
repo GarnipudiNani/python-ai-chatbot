@@ -3,7 +3,7 @@
 A full-stack conversational AI web application built with **FastAPI**, **Google Gemini API**, and **Vanilla JavaScript**. Users can chat normally or upload `.pdf` and `.docx` documents to ask context-grounded questions powered by a lightweight **Hybrid Retrieval-Augmented Generation (RAG)** pipeline.
 
 - **Live Demo:** [https://onrender.com](https://python-ai-chatbot-ps27.onrender.com)
-- **GitHub Repository:** [https://github.com](https://github.com)
+- **GitHub Repository:** [https://github.com](https://github.com/GarnipudiNani/python-ai-chatbot.git)
 
 ---
 
